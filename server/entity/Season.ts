@@ -5,8 +5,10 @@ import {
   Entity,
   Index,
   ManyToOne,
+  OneToMany,
   PrimaryGeneratedColumn,
 } from 'typeorm';
+import Episode from './Episode';
 import Media from './Media';
 
 @Entity()
@@ -28,6 +30,11 @@ class Season {
   })
   @Index()
   public media: Promise<Media>;
+
+  @OneToMany(() => Episode, (episode) => episode.season, {
+    cascade: true,
+  })
+  public episodes?: Episode[];
 
   @DbAwareColumn({ type: 'datetime', default: () => 'CURRENT_TIMESTAMP' })
   public createdAt: Date;
